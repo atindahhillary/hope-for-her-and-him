@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop | Hope for Her and Him</title>
+<meta name="description" content="Wear the message. Tees, hoodies, totes and gifts from Hope for Her and Him. Every purchase helps single mothers and fathers.">
+<meta name="theme-color" content="#0F5C4D">
+<link rel="icon" type="image/png" href="logo-emblem-green.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cinzel:wght@500;600&family=Dancing+Script:wght@700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<a class="skip" href="#grid">Skip to products</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Hope for Her and Him, home">
+      <img class="brand-mark" src="logo-badge-white.png" alt="" width="42" height="42"><span class="brand-word"><b>HOPE</b><small>for her and him</small></span>
+    </a>
+    <nav class="nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="#support">Support a family</a></li><li><a href="#talent">Pledge skills</a></li></ul></nav>
+  </div>
+</header>
+
+<main>
+<section class="banner" style="--img:url('https://images.unsplash.com/photo-1752134121792-d89fe098c8e3?w=1600&q=55&auto=format')">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Home</a> / Shop</p>
+    <p class="eyebrow" style="color:var(--gold)">The Hope Shop</p>
+    <h1>Wear the movement. <span class="script">Power the village.</span></h1>
+    <p class="lead">Shop merch, gift a family, or pledge your skills. Every tee, tote and mug says <span lang="sw"><em>hauko peke yako</em></span>: you are not alone. Proceeds (what's left after making each item) fund our community of single mothers and fathers.</p>
+  </div>
+  <div class="chain" aria-hidden="true"></div>
+</section>
+<div class="wrap"><div class="impact-bar" style="margin-top:32px"><b>Our first goal</b><span style="display:flex;gap:8px;flex-wrap:wrap;margin-left:auto"><a class="btn btn-gold" style="min-height:40px;padding:6px 16px" href="#support">Support a family</a><a class="btn btn-light" style="min-height:40px;padding:6px 16px" href="#talent">Pledge your skills</a></span><span>Together, let's fund our first 50 back-to-school and basic-needs boxes.</span></div></div>
+
+<section style="padding-top:40px" id="merch">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Merch &amp; gifts</p><h2>Wear it. Gift it. <span class="script">Live it.</span></h2></div>
+    <div class="filters" role="group" aria-label="Filter merch">
+      <button class="chip" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="wear" aria-pressed="false">Wear</button>
+      <button class="chip" data-f="kids" aria-pressed="false">Kids' goodies</button>
+      <button class="chip" data-f="gifts" aria-pressed="false">Journals &amp; surprises</button>
+      <button class="chip" data-f="home" aria-pressed="false">Home &amp; everyday</button>
+      <button class="chip" data-f="artisan" aria-pressed="false">Artisan line</button>
+    </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band" id="support">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Support a family</p><h2>Give what a family needs <span class="script">most.</span></h2>
+    <p class="lead">Choose a gift and we'll match it to a single-parent family in our programme. School fees and medical bills are paid straight to the school or facility, and we'll confirm how your gift was used.</p></div>
+    <div class="grid" id="grid-support"></div>
+  </div>
+</section>
+
+<section id="talent">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Give your time &amp; talent</p><h2>Your skills can <span class="script">change a family's story.</span></h2>
+    <p class="lead">Promote a parent's business, open a job, or give pro bono help with child support or mental health. Pledges are free: add them to your cart and we'll follow up to set things up.</p></div>
+    <div class="grid" id="grid-talent"></div>
+
+    <div class="trust">
+      <div><b>Honest proceeds</b><p>Printed merch is made by a local printer. Proceeds fund our programmes. We'll publish where the money goes.</p></div>
+      <div><b>Delivery in Kenya &amp; worldwide</b><p>Pick Up Mtaani, courier or rider in Kenya. International shipping quoted per order. We confirm the fee before you pay.</p></div>
+      <div><b>Pay safely</b><p>M-Pesa in Kenya, card for international buyers (coming soon). Only to our official accounts, never a personal number.</p></div>
+      <div><b>Size swaps</b><p>Wrong size? Swap within 7 days, unworn. Not sure? Message us before ordering.</p></div>
+    </div>
+    <p class="note">Ordering from outside Kenya? Choose "International shipping" at checkout and we'll quote the cost before you pay, or choose a gift from <b>Support a family</b>, which needs no shipping at all. Prices are shown in Kenyan shillings with an approximate US dollar amount (about KSh 129 to US$1). You pay in shillings; your bank or M-Pesa sets the final rate. Artisan pieces will carry a "Made by our mums &amp; dads" label only once parents in our programme have made them and been paid.</p>
+  </div>
+</section>
+</main>
+
+<div class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <header><h2 id="cart-title">Your cart (<span data-count>0</span>)</h2><button type="button" class="x" data-close aria-label="Close cart">&#x2715;</button></header>
+    <ul class="lines" id="lines"></ul>
+    <footer>
+      <label class="check"><input type="checkbox" id="gift"> <span><b>Gift one too:</b> add KSh 1,000 (about US$8) to put a basic-needs tote in the hands of a parent in our programme.</span></label>
+      <div id="delwrap"><label for="delivery">Delivery</label><select id="delivery"></select></div>
+      <label for="cname">First name</label><input type="text" id="cname" autocomplete="given-name" maxlength="40">
+      <label for="carea">Town or area (for delivery)</label><input type="text" id="carea" placeholder="e.g. Kasarani, Nairobi or London, UK" maxlength="60">
+      <div class="totals" id="tot"></div>
+      <button type="button" class="btn btn-gold" id="checkout" style="width:100%">Send my order</button>
+      <div id="summary" hidden></div>
+      <p class="note" style="margin-top:10px;font-size:.85rem">We only ask for your first name and area. Nothing is stored on our servers. See <a href="privacy.html">privacy</a>.</p>
+    </footer>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="fabs"><button type="button" class="fab-cart" data-open-cart aria-label="Open cart"><svg class="cart-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.3 10.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19.5" r="1.6" fill="currentColor"/><circle cx="17" cy="19.5" r="1.6" fill="currentColor"/></svg><span class="count" data-count>0</span></button><a class="fab-support" href="#support"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M12 21C5 16.5 2 12.8 2 8.9 2 6 4.2 4 6.9 4c1.9 0 3.3 1 4.1 2.4C11.8 5 13.2 4 15.1 4 17.8 4 20 6 20 8.9c0 3.9-3 7.6-8 12.1z" fill="currentColor"/></svg><span>Support the Community</span></a></div>
+<script src="shop.js"></script>
+</body>
+</html>
