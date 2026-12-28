@@ -1,7 +1,7 @@
 :root{
   /* --teal kept as the primary token name so shop.css keeps working; it is now the brand green */
   --teal:#0E7A3E; --teal-dk:#0A5C2E; --green:#19A04B; --forest:#073B23;
-  --cream:#FFFFFF; --mist:#F5EDE0; --sand:#FAF4EA; --beige:#F5EDE0; --brown:#6B4226; --ink:#1A2620; --muted:#4F5C55;
+  --cream:#FFFFFF; --mist:#F5EDE0; --sand:#FAF4EA; --beige:#F5EDE0; --brown:#8B5A36; --ink:#1A2620; --muted:#4F5C55;
   --terra:#B4441F; --gold:#F2B33D; --crisis:#A61B1B;
   --display:"Young Serif",Georgia,serif; --script:"Dancing Script","Brush Script MT",cursive;
   --body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
