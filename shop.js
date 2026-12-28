@@ -1,6 +1,6 @@
 // Hope for Her & Him shop. Static: basket in localStorage, order sent by WhatsApp, paid by M-Pesa on confirmation.
 // LAUNCH: fill these in and ordering switches on. Leave "" until the org's own numbers exist (never a personal M-Pesa).
-var CONFIG = { whatsapp: "", paybill: "" }; // whatsapp in 2547XXXXXXXX form
+var CONFIG = { whatsapp: "254745278854", paybill: "" }; // whatsapp in 2547XXXXXXXX form
 
 var C = { teal: "#0E7A3E", green: "#19A04B", terra: "#B4441F", gold: "#F2B33D", cream: "#F3EBDD", natural: "#E6D8BE", ink: "#1A2620", forest: "#073B23", pink: "#E98A9B", sky: "#6FB7D9" };
 var SIZES = ["S", "M", "L", "XL", "2XL", "3XL"];
@@ -265,7 +265,7 @@ if (typeof document !== "undefined") (function () {
     var box = document.getElementById("summary");
     box.hidden = false;
     if (CONFIG.whatsapp) {
-      box.innerHTML = "<p><b>Ref " + ref + " ready.</b> WhatsApp is opening. We'll confirm, then you pay M-Pesa Paybill <b>" + esc(CONFIG.paybill) + "</b>, account <b>" + ref + "</b>.</p>";
+      box.innerHTML = "<p><b>Ref " + ref + " ready.</b> WhatsApp is opening. " + (CONFIG.paybill ? "We'll confirm, then you pay M-Pesa Paybill <b>" + esc(CONFIG.paybill) + "</b>, account <b>" + ref + "</b>." : "We'll confirm your order and share how to pay. We will never ask you to pay a personal number.") + "</p>";
       window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
     } else {
       box.innerHTML = '<p><b>Online ordering opens very soon.</b> Our WhatsApp line and official M-Pesa Paybill are being set up. Your order and pledges are saved below. Copy them and we’ll be ready when we open.</p><div class="order-box" tabindex="0">' + esc(msg) + '</div><button type="button" class="btn btn-ghost" id="copy" style="width:100%">Copy my order</button>';
