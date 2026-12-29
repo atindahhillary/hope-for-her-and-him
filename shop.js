@@ -5,8 +5,12 @@ var CONFIG = { whatsapp: "254745278854", paybill: "" }; // whatsapp in 2547XXXXX
 var C = { teal: "#0E7A3E", green: "#19A04B", terra: "#B4441F", gold: "#F2B33D", cream: "#F3EBDD", natural: "#E6D8BE", ink: "#1A2620", forest: "#073B23", pink: "#E4A8A6", sky: "#6FB7D9",
   brown: "#4E3221", beige: "#D9C3A5", grey: "#A8A8A6", blue: "#6E90B4", white: "#FFFFFF", black: "#1B1B1B" };
 var COL7 = ["brown", "beige", "grey", "blue", "pink", "white", "black"];
-var KID_SIZES = ["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-11Y", "12-13Y", "14-15Y"];
-var SIZES = ["S", "M", "L", "XL", "2XL", "3XL"];
+// Size ranges per garment, as Kenyan apparel shops list them.
+var TEE_SIZES = ["S", "M", "L", "XL", "2XL"];
+var POLO_SIZES = ["S", "M", "L", "XL", "2XL", "3XL"];
+var HOODIE_SIZES = ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL"];
+var KID_SIZES = ["2 yrs", "4 yrs", "6 yrs", "8 yrs", "10 yrs", "12 yrs", "14 yrs"];
+var SIZE_NAMES = { XS: "XS - Extra Small", S: "S - Small", M: "M - Medium", L: "L - Large", XL: "XL - Extra Large" };
 // shortcut: fixed approximate rate, update when it drifts (or wire a live rate API later).
 var KES_PER_USD = 129;
 var ksh = function (n) { return "KSh " + n.toLocaleString("en-KE") + " (≈ US$" + Math.max(1, Math.round(n / KES_PER_USD)).toLocaleString("en-US") + ")"; };
@@ -14,20 +18,20 @@ var ksh = function (n) { return "KSh " + n.toLocaleString("en-KE") + " (≈ US$"
 // kind: "merch" ships; "give" is a gift to a family (no shipping); "pledge" is time or talent (free).
 var PRODUCTS = [
   // ---- merch
-  { id: "tee", name: "Hope Round-Neck Tee", type: "tee", cat: "wear", price: 1500, colors: COL7, sizes: SIZES, tag: "Bestseller",
+  { id: "tee", name: "Hope Round-Neck Tee", type: "tee", cat: "wear", price: 1500, colors: COL7, sizes: TEE_SIZES, tag: "Bestseller",
     desc: "Soft cotton tee with the Hope for Her & Him emblem on the chest.", impact: "Powers our safe-space circles." },
-  { id: "hoodie", name: "Hope Two-Piece Set (Hoodie & Trouser)", type: "hoodie", cat: "wear", price: 5500, colors: COL7, sizes: SIZES, tag: "New",
+  { id: "hoodie", name: "Hope Two-Piece Set (Hoodie & Trouser)", type: "hoodie", cat: "wear", price: 5500, colors: COL7, sizes: HOODIE_SIZES, tag: "New",
     desc: "Matching fleece hoodie and joggers. Full emblem on the hoodie, small emblem on the trouser leg.", impact: "Keeps our programmes running all year." },
-  { id: "polo", name: "Hope Polo", type: "polo", cat: "wear", price: 2200, colors: COL7, sizes: SIZES,
+  { id: "polo", name: "Hope Polo", type: "polo", cat: "wear", price: 2200, colors: COL7, sizes: POLO_SIZES,
     desc: "Piqué polo with a tipped collar and cuffs and the emblem on the chest. Smart enough for events and circles.", impact: "Worn at every Hope event and circle." },
   { id: "cap", name: "Hope Emblem Cap", type: "cap", cat: "wear", price: 1000, colors: COL7,
     desc: "Cap with the Hope for Her & Him emblem on the front. Adjustable, one size.", impact: "Supports our work with single mums and dads." },
   { id: "kidset", name: "Kids’ Two-Piece Set (Hoodie & Trouser)", type: "hoodie", cat: "kids", price: 3500, colors: COL7, sizes: KID_SIZES, tag: "Kids",
-    desc: "The matching hoodie and joggers, sized for little ones from 2-3Y to 14-15Y.", impact: "Little sets, big statement." },
+    desc: "The matching hoodie and joggers, sized for ages 2 to 14.", impact: "Little sets, big statement." },
   { id: "kids", name: "Kids’ Round-Neck Tee", type: "tee", cat: "kids", price: 1000, colors: COL7, sizes: KID_SIZES,
-    desc: "Soft cotton tee with the emblem on the chest, sizes 2-3Y to 14-15Y.", impact: "Little shirts, big statement." },
+    desc: "Soft cotton tee with the emblem on the chest, ages 2 to 14.", impact: "Little shirts, big statement." },
   { id: "kidpolo", name: "Kids’ Polo", type: "polo", cat: "kids", price: 1500, colors: COL7, sizes: KID_SIZES,
-    desc: "Piqué polo with a tipped collar and a small emblem, sizes 2-3Y to 14-15Y.", impact: "Smart for school days and family events." },
+    desc: "Piqué polo with a tipped collar and a small emblem, ages 2 to 14.", impact: "Smart for school days and family events." },
   { id: "journal", name: "Hope Diary", type: "journal", cat: "gifts", price: 1200, colors: COL7, tag: "Personalised",
     options: [{ v: "Rise", l: "Rise: goals & growth" }, { v: "Money", l: "Money: budget & savings" }, { v: "Calm", l: "Calm: wellbeing & gratitude" }], optLabel: "Edition",
     custom: "Name on the cover (optional)",
@@ -36,7 +40,7 @@ var PRODUCTS = [
     desc: "Canvas tote with the emblem and our tagline. For the market, office or school run.", impact: "Funds basic-needs boxes for families." },
   { id: "tumbler", name: "Hope Tumbler", type: "mug", cat: "home", price: 2500, colors: COL7, tag: "New",
     desc: "Insulated tumbler with a handle, lid and straw, and the emblem on the front. Keeps chai hot and water cold.", impact: "Every cup supports our programmes." },
-  { id: "bundle", name: "Pamoja Bundle", type: "bundle", cat: "wear", price: 2700, was: 3000, colors: COL7, sizes: SIZES, tag: "Save KSh 300",
+  { id: "bundle", name: "Pamoja Bundle", type: "bundle", cat: "wear", price: 2700, was: 3000, colors: COL7, sizes: TEE_SIZES, tag: "Save KSh 300",
     desc: "Tee + tote + his-and-hers bracelet pair. Choose your tee size and colour.", impact: "Three ways to stand with single parents." },
   { id: "kiondo", name: "Kiondo Basket", type: "basket", cat: "artisan", price: 3000, colors: ["natural"], soon: true,
     desc: "Hand-woven sisal with leather straps.", impact: "Parents in our programme are training to make these." },
@@ -137,7 +141,7 @@ if (typeof document !== "undefined") (function () {
     if (p.colors.length > 1) h += '<div class="swatches" role="group" aria-label="Colour">' + p.colors.map(function (c, i) {
       return '<button type="button" class="sw" style="background:' + C[c] + '" aria-pressed="' + (i === 0) + '" data-color="' + c + '" aria-label="' + cname[c] + '"></button>';
     }).join("") + "</div>";
-    if (p.sizes) h += '<select data-size aria-label="Size"><option value="">Choose size</option>' + p.sizes.map(function (s) { return "<option>" + s + "</option>"; }).join("") + "</select>";
+    if (p.sizes) h += '<select data-size aria-label="Size"><option value="">Choose size</option>' + p.sizes.map(function (s) { return '<option value="' + s + '">' + (SIZE_NAMES[s] || s) + "</option>"; }).join("") + "</select>";
     if (p.options) h += '<select data-opt aria-label="' + (p.optLabel || "Amount") + '">' + p.options.map(function (o) { return '<option value="' + o.v + '">' + o.l.replace(/KSh ([\d,]+)/, function (_, d) { return ksh(+d.replace(/,/g, "")); }) + "</option>"; }).join("") + "</select>";
     h += "</div>";
     if (p.custom) h += '<input type="text" class="custom" data-custom maxlength="40" placeholder="' + p.custom + '" aria-label="' + p.custom + '">';
