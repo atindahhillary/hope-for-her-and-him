@@ -2,7 +2,10 @@
 // LAUNCH: fill these in and ordering switches on. Leave "" until the org's own numbers exist (never a personal M-Pesa).
 var CONFIG = { whatsapp: "254745278854", paybill: "" }; // whatsapp in 2547XXXXXXXX form
 
-var C = { teal: "#0E7A3E", green: "#19A04B", terra: "#B4441F", gold: "#F2B33D", cream: "#F3EBDD", natural: "#E6D8BE", ink: "#1A2620", forest: "#073B23", pink: "#E98A9B", sky: "#6FB7D9" };
+var C = { teal: "#0E7A3E", green: "#19A04B", terra: "#B4441F", gold: "#F2B33D", cream: "#F3EBDD", natural: "#E6D8BE", ink: "#1A2620", forest: "#073B23", pink: "#E4A8A6", sky: "#6FB7D9",
+  brown: "#4E3221", beige: "#D9C3A5", grey: "#A8A8A6", blue: "#6E90B4", white: "#FFFFFF", black: "#1B1B1B" };
+var COL7 = ["brown", "beige", "grey", "blue", "pink", "white", "black"];
+var KID_SIZES = ["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-11Y", "12-13Y", "14-15Y"];
 var SIZES = ["S", "M", "L", "XL", "2XL", "3XL"];
 // shortcut: fixed approximate rate, update when it drifts (or wire a live rate API later).
 var KES_PER_USD = 129;
@@ -11,40 +14,29 @@ var ksh = function (n) { return "KSh " + n.toLocaleString("en-KE") + " (≈ US$"
 // kind: "merch" ships; "give" is a gift to a family (no shipping); "pledge" is time or talent (free).
 var PRODUCTS = [
   // ---- merch
-  { id: "tee", name: "“Hauko Peke Yako” Tee", type: "tee", cat: "wear", price: 1500, colors: ["teal", "cream"], sizes: SIZES, tag: "Bestseller",
-    desc: "Soft cotton tee. HOPE emblem on the chest, “You are not alone” on the back.", impact: "Powers our safe-space circles." },
-  { id: "hoodie", name: "“Mkono Mmoja” Hoodie", type: "hoodie", cat: "wear", price: 3200, colors: ["teal", "terra"], sizes: SIZES,
-    desc: "Heavyweight hoodie with “One hand cannot raise a child” down the sleeve.", impact: "Keeps our programmes running all year." },
-  { id: "cap", name: "HOPE Emblem Cap", type: "cap", cat: "wear", price: 1000, colors: ["teal", "gold", "terra"],
-    desc: "Cream crown with a colour visor and the embroidered HOPE emblem. Adjustable, one size.", impact: "Supports our work with single mums and dads." },
-  { id: "polo", name: "Hope Volunteer Polo", type: "polo", cat: "wear", price: 2200, colors: ["cream", "forest"], sizes: SIZES, tag: "New",
-    desc: "Classic piqué polo with the HOPE emblem on the chest. Smart enough for events and circles.", impact: "Worn at every Hope event and circle." },
-  { id: "jersey", name: "Personalised Pamoja Jersey", type: "jersey", cat: "wear", price: 2500, colors: ["forest", "cream", "pink"], sizes: ["5-7 yrs", "8-12 yrs"].concat(SIZES), tag: "Your name",
-    custom: "Name on the back (optional)",
-    desc: "Breathable sports jersey with the HOPE emblem and any name you choose. Get matching ones for you and your child.", impact: "Team Hope, on and off the pitch." },
-  { id: "kids", name: "Kids’ Tee “Pamoja”", type: "tee", cat: "kids", price: 1000, colors: ["gold", "sky"], sizes: ["2-4 yrs", "5-7 yrs", "8-10 yrs", "11-12 yrs"],
-    desc: "“Pamoja kwa watoto wetu” (Together for our children), sized for little ones.", impact: "Little shirts, big statement." },
-  { id: "goodie", name: "Little Pamoja Goodie Bag", type: "goodie", cat: "kids", price: 1500, colors: ["gold", "pink", "sky"], tag: "Kids",
-    desc: "Branded colouring book, crayons, sticker sheet and a Hope for Her & Him water bottle, in a drawstring bag.", impact: "Joy for one child, support for many." },
-  { id: "backpack", name: "Kids’ Pamoja Backpack", type: "backpack", cat: "kids", price: 2200, colors: ["teal", "pink", "sky"],
-    desc: "Sturdy school backpack with the HOPE emblem and a name tag window.", impact: "Funds our Watoto Wetu homework club." },
-  { id: "journal", name: "Personal Growth Journal", type: "journal", cat: "gifts", price: 1200, colors: ["teal", "terra", "gold"], tag: "Personalised",
+  { id: "tee", name: "Hope Round-Neck Tee", type: "tee", cat: "wear", price: 1500, colors: COL7, sizes: SIZES, tag: "Bestseller",
+    desc: "Soft cotton tee with the Hope for Her & Him emblem on the chest.", impact: "Powers our safe-space circles." },
+  { id: "hoodie", name: "Hope Two-Piece Set (Hoodie & Trouser)", type: "hoodie", cat: "wear", price: 5500, colors: COL7, sizes: SIZES, tag: "New",
+    desc: "Matching fleece hoodie and joggers. Full emblem on the hoodie, small emblem on the trouser leg.", impact: "Keeps our programmes running all year." },
+  { id: "polo", name: "Hope Polo", type: "polo", cat: "wear", price: 2200, colors: COL7, sizes: SIZES,
+    desc: "Piqué polo with a tipped collar and cuffs and the emblem on the chest. Smart enough for events and circles.", impact: "Worn at every Hope event and circle." },
+  { id: "cap", name: "Hope Emblem Cap", type: "cap", cat: "wear", price: 1000, colors: COL7,
+    desc: "Cap with the Hope for Her & Him emblem on the front. Adjustable, one size.", impact: "Supports our work with single mums and dads." },
+  { id: "kidset", name: "Kids’ Two-Piece Set (Hoodie & Trouser)", type: "hoodie", cat: "kids", price: 3500, colors: COL7, sizes: KID_SIZES, tag: "Kids",
+    desc: "The matching hoodie and joggers, sized for little ones from 2-3Y to 14-15Y.", impact: "Little sets, big statement." },
+  { id: "kids", name: "Kids’ Round-Neck Tee", type: "tee", cat: "kids", price: 1000, colors: COL7, sizes: KID_SIZES,
+    desc: "Soft cotton tee with the emblem on the chest, sizes 2-3Y to 14-15Y.", impact: "Little shirts, big statement." },
+  { id: "kidpolo", name: "Kids’ Polo", type: "polo", cat: "kids", price: 1500, colors: COL7, sizes: KID_SIZES,
+    desc: "Piqué polo with a tipped collar and a small emblem, sizes 2-3Y to 14-15Y.", impact: "Smart for school days and family events." },
+  { id: "journal", name: "Hope Diary", type: "journal", cat: "gifts", price: 1200, colors: COL7, tag: "Personalised",
     options: [{ v: "Rise", l: "Rise: goals & growth" }, { v: "Money", l: "Money: budget & savings" }, { v: "Calm", l: "Calm: wellbeing & gratitude" }], optLabel: "Edition",
     custom: "Name on the cover (optional)",
-    desc: "A 90-day guided journal with prompts for goals, money and mind. We print your chosen name on the cover.", impact: "Written with single parents, for anyone growing." },
-  { id: "surprise", name: "Hope Surprise Package", type: "surprise", cat: "gifts", price: 2000, colors: ["terra"], tag: "Gift",
-    options: [{ v: 2000, l: "Mini · KSh 2,000" }, { v: 3500, l: "Classic · KSh 3,500" }, { v: 6000, l: "Grand · KSh 6,000" }], optLabel: "Size", priced: true,
-    custom: "Gift note (optional)",
-    desc: "Gift boxes, a teddy, balloons and branded goodies, wrapped with your note. Contents vary by size.", impact: "A gift that gives twice." },
-  { id: "photo", name: "Personalised Photo Gift", type: "photo", cat: "gifts", price: 1200, colors: ["terra", "teal"], tag: "Personalised",
-    options: [{ v: 1200, l: "Photo mug · KSh 1,200" }, { v: 2000, l: "Photo cushion · KSh 2,000" }, { v: 2500, l: "Photo wall clock · KSh 2,500" }], optLabel: "Gift", priced: true,
-    custom: "Name or message (optional)",
-    desc: "Your favourite family photo on a mug, cushion or wall clock. Send us the photo on WhatsApp after you order.", impact: "Memories that fund the movement." },
-  { id: "tote", name: "Pamoja Tote", type: "tote", cat: "home", price: 900, colors: ["natural", "gold"],
-    desc: "Heavy canvas tote with the HOPE emblem. For the market, office or school run.", impact: "Funds basic-needs boxes for families." },
-  { id: "mug", name: "Pamoja Mug", type: "mug", cat: "home", price: 850, colors: ["teal", "terra"],
-    desc: "330ml white ceramic mug with a colour handle and rim, for your morning chai.", impact: "Every mug supports our programmes." },
-  { id: "bundle", name: "Pamoja Bundle", type: "bundle", cat: "wear", price: 2700, was: 3000, colors: ["teal", "cream"], sizes: SIZES, tag: "Save KSh 300",
+    desc: "Hardcover diary with a heart clasp and the emblem on the cover. Inside: 90 days of prompts for goals, money and mind. We print your chosen name on the cover.", impact: "Written with single parents, for anyone growing." },
+  { id: "tote", name: "Hope Tote", type: "tote", cat: "home", price: 900, colors: COL7,
+    desc: "Canvas tote with the emblem and our tagline. For the market, office or school run.", impact: "Funds basic-needs boxes for families." },
+  { id: "tumbler", name: "Hope Tumbler", type: "mug", cat: "home", price: 2500, colors: COL7, tag: "New",
+    desc: "Insulated tumbler with a handle, lid and straw, and the emblem on the front. Keeps chai hot and water cold.", impact: "Every cup supports our programmes." },
+  { id: "bundle", name: "Pamoja Bundle", type: "bundle", cat: "wear", price: 2700, was: 3000, colors: COL7, sizes: SIZES, tag: "Save KSh 300",
     desc: "Tee + tote + his-and-hers bracelet pair. Choose your tee size and colour.", impact: "Three ways to stand with single parents." },
   { id: "kiondo", name: "Kiondo Basket", type: "basket", cat: "artisan", price: 3000, colors: ["natural"], soon: true,
     desc: "Hand-woven sisal with leather straps.", impact: "Parents in our programme are training to make these." },
@@ -88,19 +80,15 @@ var PRODUCTS = [
     desc: "Counsellors and psychologists: give a few hours a month to parents carrying a lot.", impact: "Strong minds raise strong families." }
 ];
 
-// Real product photos (Unsplash licence, free to use). pr = where our emblem is printed: [x%, y%, width%, rotate°, dark fabric].
+// Merch mockups in merch/: "x" = one picture per colour (x-<colour>.jpg), 1 = one group picture (<id>.jpg).
+var MERCH = { tee: "tee", hoodie: "set", polo: "polo", cap: "cap", tote: "tote", journal: "journal", tumbler: "tumbler", bundle: "tee", kids: 1, kidset: 1, kidpolo: 1 };
+// Real photos for everything else (Unsplash licence, free to use).
 var PHOTOS = {
-  tee: ["photo-1651761179569-4ba2aa054997", [48, 38, 17, 0]], kids: ["photo-1778671394516-8270eac13c42", [50, 40, 16, 0]],
-  jersey: ["photo-1759572095329-1dcf9522762b", [53, 52, 14, -12]], bundle: ["photo-1651761179569-4ba2aa054997", [48, 38, 17, 0]],
-  polo: ["photo-1671438118097-479e63198629", [61, 40, 8, 0]], hoodie: ["photo-1685354218056-cb10c98b8c88", [77, 65, 18, 0, 1]],
-  cap: ["photo-1588850561407-ed78c282e89b", [44, 39, 16, -10]], mug: ["photo-1643946404043-178456b0e3f8", [40, 52, 24, 0]],
-  tote: ["photo-1574365569389-a10d488ca3fb", [50, 64, 26, 0]], journal: ["photo-1709728243429-62bf3880e979", [38, 54, 12, -28]],
-  surprise: ["photo-1764425172258-5b74beb62541"], photo: ["photo-1722173205783-d602329f0743"], goodie: ["photo-1635772367394-0bb3e8af80a3"],
-  backpack: ["photo-1742986410468-0a173a45a21d"], kiondo: ["photo-1524679813234-66a389fe1a42"], beads: ["photo-1657357144487-9382bd7b627b"],
-  kitenge: ["photo-1632227229919-6fb20d49eebe"], food: ["photo-1773823307113-2dcc3609aa79"], uniform: ["photo-1548102245-c79dbcfa9f92"],
-  fees: ["photo-1536337005238-94b997371b40"], medical: ["photo-1536064479547-7ee40b74b807"], basics: ["photo-1771519902689-0a5c7be8efe6"],
-  adopt: ["photo-1577897113176-6888367369bf"], biz: ["photo-1761168026167-2309a979e1c8"], jobs: ["photo-1508002366005-75a695ee2d17"],
-  legal: ["photo-1714974528737-3e6c7e4d11af"], mind: ["photo-1758273241078-8eec353836be"]
+  kiondo: ["photo-1524679813234-66a389fe1a42"], beads: ["photo-1657357144487-9382bd7b627b"], kitenge: ["photo-1632227229919-6fb20d49eebe"],
+  food: ["photo-1773823307113-2dcc3609aa79"], uniform: ["photo-1548102245-c79dbcfa9f92"], fees: ["photo-1536337005238-94b997371b40"],
+  medical: ["photo-1536064479547-7ee40b74b807"], basics: ["photo-1771519902689-0a5c7be8efe6"], adopt: ["photo-1577897113176-6888367369bf"],
+  biz: ["photo-1761168026167-2309a979e1c8"], jobs: ["photo-1508002366005-75a695ee2d17"], legal: ["photo-1714974528737-3e6c7e4d11af"],
+  mind: ["photo-1758273241078-8eec353836be"]
 };
 var DELIVERY = [
   { id: "pickup", label: "Collect from us / at an event", fee: 0, note: "Free" },
@@ -126,21 +114,22 @@ if (typeof document !== "undefined") (function () {
     get: function () { try { return JSON.parse(localStorage.getItem("hfh-cart")) || []; } catch (e) { return []; } },
     set: function (v) { try { localStorage.setItem("hfh-cart", JSON.stringify(v)); } catch (e) {} }
   };
-  var cart = store.get();
   var byId = function (id) { return PRODUCTS.filter(function (p) { return p.id === id; })[0]; };
+  // drop saved lines for items or colours no longer sold
+  var cart = store.get().filter(function (l) { var p = byId(l.id); return p && p.colors.indexOf(l.color) > -1; });
+  store.set(cart);
 
-  // Product photo with our emblem printed on (multiply blend so fabric folds show through). Jersey also prints the buyer's name.
-  function art(id, label, w) {
-    var ph = PHOTOS[id], pr = ph[1], h = '<img class="ph" src="https://images.unsplash.com/' + ph[0] + "?w=" + (w || 600) + "&h=" + (w || 600) + '&fit=crop&q=70&auto=format" alt="" loading="lazy">';
-    if (pr) h += '<span class="print' + (pr[4] ? " on-dark" : "") + '" style="left:' + pr[0] + "%;top:" + pr[1] + "%;width:" + pr[2] + "%;transform:translate(-50%,-50%) rotate(" + pr[3] + 'deg)"><img src="logo-badge-' + (pr[4] ? "white" : "green") + '.png" alt="">' +
-      (id === "jersey" ? '<b data-name>' + esc(String(label || "PAMOJA").toUpperCase().slice(0, 14)) + "</b>" : "") + "</span>";
-    return h;
-  }  var bg = { teal: "#DCEBE0", green: "#DFF2E5", terra: "#F4E1D8", gold: "#FBEFD3", cream: "#EFE6D6", natural: "#EFE6D6", forest: "#DCE6E0", pink: "#FBE4E8", sky: "#E0F0F8" };
-  var cname = { teal: "Green", green: "Green", cream: "Cream", terra: "Terracotta", gold: "Marigold", natural: "Natural", pink: "Pink", sky: "Sky blue", forest: "Forest" };
+  function art(id, w, color) {
+    var m = MERCH[id];
+    if (m) return '<img class="ph" src="merch/' + (m === 1 ? id : m + "-" + (color || byId(id).colors[0])) + '.jpg" alt="" loading="lazy">';
+    return '<img class="ph" src="https://images.unsplash.com/' + PHOTOS[id][0] + "?w=" + (w || 600) + "&h=" + (w || 600) + '&fit=crop&q=70&auto=format" alt="" loading="lazy">';
+  }
+  var bg = { teal: "#DCEBE0", green: "#DFF2E5", terra: "#F4E1D8", gold: "#FBEFD3", cream: "#EFE6D6", natural: "#EFE6D6", forest: "#DCE6E0", pink: "#FBE4E8", sky: "#E0F0F8", brown: "#F1E8DE", beige: "#F1E8DE", grey: "#F1E8DE", blue: "#F1E8DE", white: "#F1E8DE", black: "#F1E8DE" };
+  var cname = { teal: "Green", green: "Green", cream: "Cream", terra: "Terracotta", gold: "Marigold", natural: "Natural", pink: "Pink", sky: "Sky blue", forest: "Forest", brown: "Brown", beige: "Beige", grey: "Grey", blue: "Blue", white: "White", black: "Black" };
 
   function card(p) {
     var color = p.colors[0], h = '<article class="card' + (p.kind ? " k-" + p.kind : "") + '" data-id="' + p.id + '">';
-    h += '<div class="art" style="--bg:' + bg[color] + '">' + (p.soon ? '<span class="tag artisan">Coming soon</span>' : p.tag ? '<span class="tag">' + p.tag + '</span>' : "") + art(p.id) + '<small class="sample">Sample photo</small></div>';
+    h += '<div class="art" style="--bg:' + bg[color] + '">' + (p.soon ? '<span class="tag artisan">Coming soon</span>' : p.tag ? '<span class="tag">' + p.tag + '</span>' : "") + art(p.id, 0, color) + '<small class="sample">' + (MERCH[p.id] ? "Mockup" : "Sample photo") + '</small></div>';
     h += '<div class="body"><h3>' + p.name + '</h3><p class="desc">' + p.desc + '</p><p class="impact">' + p.impact + "</p>";
     h += '<div class="price" data-price>' + (p.kind === "pledge" ? "Free · your time" : (p.options && p.priced ? "From " : "") + ksh(p.price) + (p.was ? ' <s style="font-size:1rem;color:var(--muted)">' + ksh(p.was) + "</s>" : "")) + "</div>";
     if (p.soon) return h + '<button type="button" class="btn btn-ghost" disabled aria-disabled="true">Coming soon</button></div></article>';
@@ -178,6 +167,7 @@ if (typeof document !== "undefined") (function () {
     if (el.dataset.color) {
       c.querySelectorAll(".sw").forEach(function (s) { s.setAttribute("aria-pressed", s === el); });
       var a = c.querySelector(".art"); a.style.setProperty("--bg", bg[el.dataset.color]);
+      if (typeof MERCH[p.id] === "string") a.querySelector(".ph").src = "merch/" + MERCH[p.id] + "-" + el.dataset.color + ".jpg";
     }
     if (el.dataset.step) {
       var nEl = c.querySelector("[data-n]"); nEl.textContent = Math.max(1, Math.min(20, +nEl.textContent + +el.dataset.step));
@@ -198,10 +188,6 @@ if (typeof document !== "undefined") (function () {
     }
   }
   grids.merch.addEventListener("click", onGridClick); grids.support.addEventListener("click", onGridClick); grids.talent.addEventListener("click", onGridClick);
-  document.addEventListener("input", function (e) {
-    var n = e.target.dataset.custom !== undefined && e.target.closest(".card").querySelector("[data-name]");
-    if (n) n.textContent = (e.target.value.trim() || "PAMOJA").toUpperCase().slice(0, 14);
-  });
   document.addEventListener("change", function (e) {
     if (e.target.dataset.opt === undefined) return;
     var c = e.target.closest(".card"), p = byId(c.dataset.id);
@@ -219,7 +205,7 @@ if (typeof document !== "undefined") (function () {
     var n = cart.reduce(function (a, l) { return a + l.qty; }, 0);
     document.querySelectorAll("[data-count]").forEach(function (c) { c.textContent = c.closest(".fab-cart") ? (n || "") : n; });
     linesEl.innerHTML = cart.length ? cart.map(function (l, i) {
-      return '<li class="line"><div class="mini" style="--bg:' + bg[l.color] + '">' + art(l.id, l.note, 140) + '</div><div><b>' + esc(l.name) + "</b><small>" + esc(detail(l)) + (l.kind === "pledge" ? " · pledge" : " · " + ksh(l.price)) + '</small>' +
+      return '<li class="line"><div class="mini" style="--bg:' + bg[l.color] + '">' + art(l.id, 140, l.color) + '</div><div><b>' + esc(l.name) + "</b><small>" + esc(detail(l)) + (l.kind === "pledge" ? " · pledge" : " · " + ksh(l.price)) + '</small>' +
         (l.kind === "pledge" ? '<button type="button" class="linkish" data-q="-99" data-i="' + i + '">Remove</button>' :
         '<div class="qty"><button type="button" data-q="-1" data-i="' + i + '" aria-label="One fewer">−</button><span>' + l.qty + '</span><button type="button" data-q="1" data-i="' + i + '" aria-label="One more">+</button></div>') +
         '</div><b>' + (l.kind === "pledge" ? "Free" : ksh(l.price * l.qty)) + "</b></li>";
