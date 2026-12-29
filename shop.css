@@ -18,7 +18,7 @@
 .card .impact{font-size:.92rem;color:var(--teal);font-weight:700;margin:0}
 .price{font-family:var(--display);font-size:1.35rem}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts select{font:inherit;font-size:1rem;padding:8px 10px;min-height:44px;border:2px solid #d8cdb9;border-radius:10px;background:#fff;color:var(--ink);flex:1;min-width:0}
+.opts select{font:inherit;font-size:1rem;padding:8px 10px;min-height:44px;border:2px solid #d8cdb9;border-radius:10px;background:#fff;color:var(--ink);flex:1 1 160px;min-width:0}
 .card .btn{margin-top:auto;width:100%}
 .swatches{display:flex;gap:6px}
 .sw{width:30px;height:30px;border-radius:50%;border:2px solid #fff;outline:2px solid #d8cdb9;cursor:pointer;padding:0}
@@ -44,6 +44,7 @@
 .fab-support{display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:12px 22px;border-radius:999px;background:var(--green);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(25,160,75,.45);border:3px solid #fff;animation:breathe 3.2s ease-in-out infinite}
 .fab-support:hover{background:#15893f}
 @keyframes breathe{0%,100%{box-shadow:0 10px 30px rgba(25,160,75,.45),0 0 0 0 rgba(25,160,75,.45)}50%{box-shadow:0 10px 30px rgba(25,160,75,.45),0 0 0 12px rgba(25,160,75,0)}}
+@media (max-width:560px){.top .brand-word{display:none}.top .nav a{font-size:.9rem;padding:8px 7px;white-space:nowrap}}
 @media (max-width:480px){.fab-support{padding:10px 16px;font-size:.95rem}.fabs{padding:0 14px}}
 footer.site{padding-bottom:120px}
 .toast{bottom:100px}
@@ -89,6 +90,7 @@ footer.site{padding-bottom:120px}
 .line .mini{width:56px;height:56px;border-radius:10px;background:var(--bg,var(--mist));display:grid;place-items:center}
 .line .mini svg{width:80%;height:80%}
 .line small{color:var(--muted);display:block}
+@media (max-width:480px){.line{grid-template-columns:56px 1fr;align-items:start}.line>b{grid-column:2}}
 .qty{display:flex;align-items:center;gap:4px;margin-top:4px}
 .qty button{width:34px;height:34px;border-radius:8px;border:2px solid #d8cdb9;background:#fff;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
 .panel footer{padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid #e8dfd0;background:#fff}
